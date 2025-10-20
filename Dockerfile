@@ -45,6 +45,12 @@ RUN . /opt/ros/humble/setup.sh && \
     # rosdep install -i --from-path src --rosdistro humble -y && \
     # colcon build --symlink-install
 
+## Setup BehaviorTree.ROS2
+RUN . /opt/ros/humble/setup.sh && \
+    mkdir -p /bt_ros2/src && \
+    cd /bt_ros2/src && \
+    git clone -b humble https://github.com/BehaviorTree/BehaviorTree.ROS2.git
+
 ## Copy Setup Files
 WORKDIR /
 COPY setup  /setup
@@ -109,21 +115,28 @@ RUN groupadd --gid 110 render \
 # Set the user and source entrypoint in the user's .bashrc file
 USER ${USERNAME}
 
+## Update Rosdep as non-root
 RUN . /opt/ros/humble/setup.sh && \
-#     mkdir -p /turtlebot3_ws/src && \
     cd /turtlebot3_ws && \
-#     git clone -b humble-devel https://github.com/ROBOTIS-GIT/DynamixelSDK.git && \
-#     git clone -b humble-devel https://github.com/ROBOTIS-GIT/turtlebot3_msgs.git && \
-#     git clone -b humble-devel https://github.com/ROBOTIS-GIT/turtlebot3.git && \
-#     cd /turtlebot3_ws && \
     rosdep update
 
+RUN . /opt/ros/humble/setup.sh && \
+    cd /bt_ros2 && \
+    rosdep update
+
+## Build Dependencies
 USER root
 RUN . /opt/ros/humble/setup.sh && \
     cd /turtlebot3_ws && \
     rosdep install -i --from-path src --rosdistro humble -y && \
     colcon build --symlink-install
 
+RUN . /opt/ros/humble/setup.sh && \
+    cd /bt_ros2 && \
+    rosdep install -i --from-path src --rosdistro humble -y && \
+    colcon build --symlink-install
+
+## Inject Entrypoint
 RUN echo "source /setup/entrypoint.sh" >> /home/${USERNAME}/.bashrc
 
 # Entry
