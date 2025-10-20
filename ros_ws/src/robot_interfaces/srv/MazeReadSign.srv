@@ -1,0 +1,5 @@
+int64 shots
+---
+bool success
+bool stop_sign
+int64 facing_change

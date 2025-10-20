@@ -7,6 +7,9 @@ source /opt/ros/${ROS_DISTRO}/setup.bash
 source /turtlebot3_ws/install/setup.bash
 export TURTLEBOT3_MODEL=burger
 
+# Setup BehaviorTree.ros2
+source /bt_ros2/install/setup.bash
+
 # Gazebo
 source /gz_ros_ws/install/setup.bash
 export GZ_VERSION=harmonic

@@ -1,0 +1,14 @@
+bt_executor:
+  ros__parameters:
+    action_name: "bt_executor" # Optional (defaults to `bt_action_server`)
+    tick_frequency: 1 # Optional (defaults to 100 Hz)
+    groot2_port: 1667 # Optional (defaults to 1667)
+    ros_plugins_timeout: 1000  # Optional (defaults 1000 ms)
+
+    plugins:
+      # - behaviortree_cpp/bt_plugins
+      # - btcpp_ros2_samples/bt_plugins
+      - wachakorn_maze_behavior/bt_plugins
+
+    behavior_trees:
+      - wachakorn_maze_behavior/behavior_trees

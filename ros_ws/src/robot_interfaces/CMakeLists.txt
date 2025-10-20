@@ -24,10 +24,15 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/PolygonArrayStamped.msg"
 
   "srv/ResetState.srv"
+  "srv/MazeQueryBool.srv"
+  "srv/MazeReadSign.srv"
 
   "action/Control.action"
   "action/GoToTarget.action"
   "action/PathPlan.action"
+
+  "action/MazeForward.action"
+  "action/MazeRotate.action"
   DEPENDENCIES std_msgs sensor_msgs geometry_msgs nav_msgs
 )
 

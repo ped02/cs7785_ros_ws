@@ -1,0 +1,27 @@
+<root BTCPP_format="4">
+    <BehaviorTree ID="TestTree">
+        <Sequence>
+        <RunOnce>
+            <Script code="stop_sign := false" />
+        </RunOnce>
+        <RetryUntilSuccessful num_attempts="-1">
+            <!-- <Fallback> -->
+                <Sequence _skipIf="stop_sign">
+                    <Fallback>
+                        <Condition ID="WallInFrontCondition" topic_name="wall_in_front"/>
+                        <Action ID="GoStraightAction" action_name="maze_forward"/>
+                    </Fallback>
+
+                    <Condition ID="WallInFrontCondition" topic_name="wall_in_front"/>
+
+                    <Action ID="ReadSignService" service_name="read_sign" shots="0" stop_sign="{stop_sign}" facing_change="{facing_change}"/>
+
+                    <ForceFailure>
+                        <Action ID="RotateAction" action_name="maze_rotate" facing_change="{facing_change}"/>
+                    </ForceFailure>
+                </Sequence>
+            <!-- </Fallback> -->
+        </RetryUntilSuccessful>
+        </Sequence>
+    </BehaviorTree>
+</root>

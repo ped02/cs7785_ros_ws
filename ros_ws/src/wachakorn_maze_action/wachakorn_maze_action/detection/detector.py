@@ -7,8 +7,8 @@ import cv2 as cv
 import torch
 import torchvision.transforms as transforms
 
-from model import Model, ClassifyModel
-from transforms import (
+from .model import Model, ClassifyModel
+from .transforms import (
     get_inference_image_transform,
     get_mask_to_numpy_transform,
 )
